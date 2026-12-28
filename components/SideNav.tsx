@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Layout, Menu } from "antd";
+import { Layout, Menu, theme, type MenuProps } from "antd";
+import { useAppPreferences } from "@/components/AppPreferencesProvider";
 import {
   BankOutlined,
   DollarOutlined,
@@ -15,7 +16,7 @@ import {
 
 const { Sider } = Layout;
 
-const ROUTE_KEYS = {
+const ROUTE_KEYS: Record<string, string> = {
   "/": "1",
   "/wallet": "2",
   "/loans": "3",
@@ -24,7 +25,7 @@ const ROUTE_KEYS = {
   "/reports": "6",
 };
 
-const items = [
+const items: MenuProps["items"] = [
   {
     key: "1",
     icon: <DollarOutlined />,
@@ -59,20 +60,28 @@ const items = [
 
 export default function SideNav() {
   const pathname = usePathname();
+  const { token } = theme.useToken();
+  const { preferences } = useAppPreferences();
   const selectedKey = ROUTE_KEYS[pathname] ? [ROUTE_KEYS[pathname]] : [];
 
   return (
     <Sider
       width={200}
-      theme="light"
+      theme={preferences.themeMode}
       style={{
         position: "sticky",
         top: 64,
         height: "calc(100vh - 64px)",
-        borderRight: "1px solid #f0f0f0",
+        borderRight: `1px solid ${token.colorBorderSecondary}`,
       }}
     >
-      <Menu mode="inline" items={items} selectedKeys={selectedKey} />
+      <Menu
+        mode="inline"
+        theme={preferences.themeMode}
+        items={items}
+        selectedKeys={selectedKey}
+        style={{ borderInlineEnd: "none" }}
+      />
     </Sider>
   );
 }

@@ -1,18 +1,31 @@
 "use client";
 
 import React from "react";
-import { Button, Card, Col, Row, Statistic, Table, Tag } from "antd";
+import {
+  Button,
+  Card,
+  Col,
+  Row,
+  Statistic,
+  Table,
+  Tag,
+  type TableColumnsType,
+} from "antd";
 import { ArrowUpOutlined } from "@ant-design/icons";
 import PageHeader from "@/components/PageHeader";
+import {
+  tradingPositionsData,
+  tradingSummary,
+  type TradingPositionItem,
+} from "@/data/dashboardData";
 
-const positions = [
-  { key: "1", symbol: "AAPL", name: "Apple Inc.", shares: 12, price: "$228.40", change: "+1.8%", value: "$2,740.80" },
-  { key: "2", symbol: "NVDA", name: "NVIDIA Corp.", shares: 15, price: "$138.20", change: "+3.2%", value: "$2,073.00" },
-  { key: "3", symbol: "MSFT", name: "Microsoft", shares: 6, price: "$436.10", change: "-0.4%", value: "$2,616.60" },
-];
-
-const columns = [
-  { title: "Symbol", dataIndex: "symbol", key: "symbol", render: (s) => <strong>{s}</strong> },
+const columns: TableColumnsType<TradingPositionItem> = [
+  {
+    title: "Symbol",
+    dataIndex: "symbol",
+    key: "symbol",
+    render: (symbol: string) => <strong>{symbol}</strong>,
+  },
   { title: "Asset", dataIndex: "name", key: "name" },
   { title: "Shares", dataIndex: "shares", key: "shares" },
   { title: "Price", dataIndex: "price", key: "price" },
@@ -20,7 +33,7 @@ const columns = [
     title: "24h Change",
     dataIndex: "change",
     key: "change",
-    render: (change) => (
+    render: (change: string) => (
       <Tag color={change.startsWith("+") ? "green" : "red"}>{change}</Tag>
     ),
   },
@@ -39,14 +52,19 @@ export default function TradingPage() {
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         <Col xs={24} sm={12} lg={6}>
           <Card variant="borderless">
-            <Statistic title="Portfolio Value" value={7430.4} precision={2} prefix="$" />
+            <Statistic
+              title="Portfolio Value"
+              value={tradingSummary.portfolioValue}
+              precision={2}
+              prefix="$"
+            />
           </Card>
         </Col>
         <Col xs={24} sm={12} lg={6}>
           <Card variant="borderless">
             <Statistic
               title="Today's P&L"
-              value={142.8}
+              value={tradingSummary.todaysPnl}
               precision={2}
               prefix="+$"
               styles={{ content: { color: "#3f8600" } }}
@@ -56,18 +74,30 @@ export default function TradingPage() {
         </Col>
         <Col xs={24} sm={12} lg={6}>
           <Card variant="borderless">
-            <Statistic title="Total Return" value={14.6} precision={1} suffix="%" />
+            <Statistic
+              title="Total Return"
+              value={tradingSummary.totalReturn}
+              precision={1}
+              suffix="%"
+            />
           </Card>
         </Col>
         <Col xs={24} sm={12} lg={6}>
           <Card variant="borderless">
-            <Statistic title="Open Positions" value={3} />
+            <Statistic
+              title="Open Positions"
+              value={tradingSummary.openPositions}
+            />
           </Card>
         </Col>
       </Row>
 
       <Card title="Holdings" variant="borderless">
-        <Table columns={columns} dataSource={positions} pagination={false} />
+        <Table
+          columns={columns}
+          dataSource={tradingPositionsData}
+          pagination={false}
+        />
       </Card>
     </div>
   );

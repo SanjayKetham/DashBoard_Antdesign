@@ -1,11 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { type ReactNode } from "react";
 import { Flex, Typography } from "antd";
 
 const { Title, Text } = Typography;
 
-export default function PageHeader({ title, subtitle, extra }) {
+interface PageHeaderProps {
+  title: string;
+  subtitle?: string;
+  extra?: ReactNode;
+}
+
+export default function PageHeader({ title, subtitle, extra }: PageHeaderProps) {
   return (
     <Flex
       justify="space-between"
