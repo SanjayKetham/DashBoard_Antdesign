@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
+  App,
   Button,
   Card,
   Col,
@@ -27,6 +28,7 @@ import {
   CloseCircleOutlined,
   PlusOutlined,
 } from "@ant-design/icons";
+import AddFundsModal from "@/components/AddFundsModal";
 import PageHeader from "@/components/PageHeader";
 import {
   linkedAccountsData,
@@ -114,13 +116,39 @@ export default function WalletDashboard() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { token } = theme.useToken();
+  const { message } = App.useApp();
 
   const range = parseRange(searchParams.get("range"));
   const account = parseAccount(searchParams.get("account"));
   const type = parseType(searchParams.get("type"));
 
+  const [transactions, setTransactions] = useState<WalletTransactionItem[]>(
+    walletTransactionsData
+  );
+  const [addFundsOpen, setAddFundsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("date-desc");
+
+  const primaryAccountName =
+    linkedAccountsData.find((a) => a.isPrimary)?.name ??
+    linkedAccountsData[0]?.name ??
+    "Main Checking";
+  const defaultDepositAccount =
+    account !== "all" ? account : primaryAccountName;
+
+  const addedTotal = useMemo(() => {
+    return transactions
+      .filter((tx) => tx.key.startsWith("added-"))
+      .reduce((sum, tx) => sum + tx.amountValue, 0);
+  }, [transactions]);
+
+  const handleAddFunds = (transaction: WalletTransactionItem) => {
+    setTransactions((prev) => [transaction, ...prev]);
+    setAddFundsOpen(false);
+    message.success(
+      `Added ${transaction.amount.slice(1)} to ${transaction.account}`
+    );
+  };
 
   const updateParams = (updates: {
     range?: WalletRange;
@@ -159,13 +187,13 @@ export default function WalletDashboard() {
     range !== "30d" || account !== "all" || type !== "all";
 
   const globalFilteredTransactions = useMemo(() => {
-    return walletTransactionsData.filter((tx) => {
+    return transactions.filter((tx) => {
       const matchesRange = isWithinRange(tx.isoDate, range);
       const matchesAccount = account === "all" || tx.account === account;
       const matchesType = type === "all" || tx.type === type;
       return matchesRange && matchesAccount && matchesType;
     });
-  }, [range, account, type]);
+  }, [transactions, range, account, type]);
 
   const { filteredIncome, filteredSpending } = useMemo(() => {
     return globalFilteredTransactions.reduce(
@@ -254,7 +282,11 @@ export default function WalletDashboard() {
             >
               Reset
             </Button>
-            <Button icon={<PlusOutlined />} type="primary">
+            <Button
+              icon={<PlusOutlined />}
+              type="primary"
+              onClick={() => setAddFundsOpen(true)}
+            >
               Add Funds
             </Button>
           </Space>
@@ -266,7 +298,7 @@ export default function WalletDashboard() {
           <Card variant="borderless">
             <Statistic
               title="Available Balance"
-              value={walletSummary.availableBalance}
+              value={walletSummary.availableBalance + addedTotal}
               precision={2}
               prefix="$"
             />
@@ -383,7 +415,7 @@ export default function WalletDashboard() {
 
         <Col xs={24} lg={16}>
           <Card
-            title={`Recent Transactions (${visibleTransactions.length} of ${walletTransactionsData.length})`}
+            title={`Recent Transactions (${visibleTransactions.length} of ${transactions.length})`}
             variant="borderless"
             extra={
               <Space size={8} wrap>
@@ -433,6 +465,13 @@ export default function WalletDashboard() {
           </Card>
         </Col>
       </Row>
+
+      <AddFundsModal
+        open={addFundsOpen}
+        defaultAccount={defaultDepositAccount}
+        onCancel={() => setAddFundsOpen(false)}
+        onAdd={handleAddFunds}
+      />
     </div>
   );
 }
