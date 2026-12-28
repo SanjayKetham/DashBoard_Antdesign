@@ -181,13 +181,20 @@ export interface LinkedAccountItem {
   isPrimary?: boolean;
 }
 
+export type WalletRange = "7d" | "30d" | "90d" | "all";
+
 export interface WalletTransactionItem {
   key: string;
   title: string;
   date: string;
+  isoDate: string;
+  account: string;
   type: "Credit" | "Debit";
   amount: string;
+  amountValue: number;
 }
+
+export const walletRangeReferenceDate = "2026-12-28";
 
 export const walletSummary = {
   availableBalance: 12480.5,
@@ -202,10 +209,126 @@ export const linkedAccountsData: LinkedAccountItem[] = [
 ];
 
 export const walletTransactionsData: WalletTransactionItem[] = [
-  { key: "1", title: "YouTube AdSense Payout", date: "Dec 21", type: "Credit", amount: "+$1,234.65" },
-  { key: "2", title: "Cloud Hosting", date: "Dec 20", type: "Debit", amount: "-$48.00" },
-  { key: "3", title: "Website Sponsorship", date: "Dec 18", type: "Credit", amount: "+$674.43" },
-  { key: "4", title: "Software Subscription", date: "Dec 15", type: "Debit", amount: "-$29.00" },
+  {
+    key: "1",
+    title: "YouTube AdSense Payout",
+    date: "Dec 26",
+    isoDate: "2026-12-26",
+    account: "Main Checking",
+    type: "Credit",
+    amount: "+$1,234.65",
+    amountValue: 1234.65,
+  },
+  {
+    key: "2",
+    title: "Cloud Hosting",
+    date: "Dec 24",
+    isoDate: "2026-12-24",
+    account: "Main Checking",
+    type: "Debit",
+    amount: "-$48.00",
+    amountValue: 48.0,
+  },
+  {
+    key: "3",
+    title: "Savings Interest Credit",
+    date: "Dec 22",
+    isoDate: "2026-12-22",
+    account: "High-Yield Savings",
+    type: "Credit",
+    amount: "+$42.15",
+    amountValue: 42.15,
+  },
+  {
+    key: "4",
+    title: "Website Sponsorship",
+    date: "Dec 18",
+    isoDate: "2026-12-18",
+    account: "Main Checking",
+    type: "Credit",
+    amount: "+$674.43",
+    amountValue: 674.43,
+  },
+  {
+    key: "5",
+    title: "Software Subscription",
+    date: "Dec 15",
+    isoDate: "2026-12-15",
+    account: "Main Checking",
+    type: "Debit",
+    amount: "-$29.00",
+    amountValue: 29.0,
+  },
+  {
+    key: "6",
+    title: "Transfer to Savings",
+    date: "Dec 10",
+    isoDate: "2026-12-10",
+    account: "High-Yield Savings",
+    type: "Credit",
+    amount: "+$500.00",
+    amountValue: 500.0,
+  },
+  {
+    key: "7",
+    title: "Studio Microphone",
+    date: "Dec 04",
+    isoDate: "2026-12-04",
+    account: "Main Checking",
+    type: "Debit",
+    amount: "-$199.00",
+    amountValue: 199.0,
+  },
+  {
+    key: "8",
+    title: "Buy Me a Coffee Payout",
+    date: "Nov 22",
+    isoDate: "2026-11-22",
+    account: "Main Checking",
+    type: "Credit",
+    amount: "+$453.67",
+    amountValue: 453.67,
+  },
+  {
+    key: "9",
+    title: "Emergency Fund Withdrawal",
+    date: "Nov 14",
+    isoDate: "2026-11-14",
+    account: "High-Yield Savings",
+    type: "Debit",
+    amount: "-$250.00",
+    amountValue: 250.0,
+  },
+  {
+    key: "10",
+    title: "Facebook Creator Bonus",
+    date: "Nov 05",
+    isoDate: "2026-11-05",
+    account: "Main Checking",
+    type: "Credit",
+    amount: "+$224.50",
+    amountValue: 224.5,
+  },
+  {
+    key: "11",
+    title: "Domain Renewal",
+    date: "Oct 19",
+    isoDate: "2026-10-19",
+    account: "Main Checking",
+    type: "Debit",
+    amount: "-$18.99",
+    amountValue: 18.99,
+  },
+  {
+    key: "12",
+    title: "Annual Savings Bonus",
+    date: "Oct 08",
+    isoDate: "2026-10-08",
+    account: "High-Yield Savings",
+    type: "Credit",
+    amount: "+$320.00",
+    amountValue: 320.0,
+  },
 ];
 
 // Loans Page
