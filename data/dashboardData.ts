@@ -335,29 +335,144 @@ export const walletTransactionsData: WalletTransactionItem[] = [
 export interface LoanItem {
   key: string;
   name: string;
+  lender: string;
   principal: string;
+  principalValue: number;
   remaining: string;
+  remainingValue: number;
   rate: string;
+  rateValue: number;
+  emiValue: number;
+  nextDue: string;
   progress: number;
   status: "On Track" | "Paid Off";
 }
 
 export const loansSummary = {
-  totalBorrowed: 26000,
-  remainingBalance: 11400,
+  totalBorrowed: 49500,
+  remainingBalance: 22100,
   nextEmiDue: 540,
   nextEmiDate: "/ Jan 5",
-  activeLoans: 2,
+  activeLoans: 4,
 };
 
 export const loansData: LoanItem[] = [
-  { key: "1", name: "Studio Equipment Loan", principal: "$5,000", remaining: "$1,500", rate: "6.5%", progress: 70, status: "On Track" },
-  { key: "2", name: "Auto Loan", principal: "$18,000", remaining: "$9,900", rate: "5.2%", progress: 45, status: "On Track" },
-  { key: "3", name: "Personal Credit Line", principal: "$3,000", remaining: "$0", rate: "8.0%", progress: 100, status: "Paid Off" },
+  {
+    key: "1",
+    name: "Studio Equipment Loan",
+    lender: "Creator Credit Union",
+    principal: "$5,000",
+    principalValue: 5000,
+    remaining: "$1,500",
+    remainingValue: 1500,
+    rate: "6.5%",
+    rateValue: 6.5,
+    emiValue: 220,
+    nextDue: "Jan 5",
+    progress: 70,
+    status: "On Track",
+  },
+  {
+    key: "2",
+    name: "Auto Loan",
+    lender: "Summit Auto Finance",
+    principal: "$18,000",
+    principalValue: 18000,
+    remaining: "$9,900",
+    remainingValue: 9900,
+    rate: "5.2%",
+    rateValue: 5.2,
+    emiValue: 320,
+    nextDue: "Jan 12",
+    progress: 45,
+    status: "On Track",
+  },
+  {
+    key: "3",
+    name: "Personal Credit Line",
+    lender: "Metro Bank",
+    principal: "$3,000",
+    principalValue: 3000,
+    remaining: "$0",
+    remainingValue: 0,
+    rate: "8.0%",
+    rateValue: 8.0,
+    emiValue: 0,
+    nextDue: "—",
+    progress: 100,
+    status: "Paid Off",
+  },
+  {
+    key: "4",
+    name: "Home Office Renovation",
+    lender: "Harbor Federal",
+    principal: "$12,000",
+    principalValue: 12000,
+    remaining: "$7,200",
+    remainingValue: 7200,
+    rate: "6.9%",
+    rateValue: 6.9,
+    emiValue: 290,
+    nextDue: "Jan 18",
+    progress: 40,
+    status: "On Track",
+  },
+  {
+    key: "5",
+    name: "Workstation Laptop Financing",
+    lender: "TechPay Plan",
+    principal: "$3,500",
+    principalValue: 3500,
+    remaining: "$1,400",
+    remainingValue: 1400,
+    rate: "0.0%",
+    rateValue: 0,
+    emiValue: 145,
+    nextDue: "Jan 22",
+    progress: 60,
+    status: "On Track",
+  },
+  {
+    key: "6",
+    name: "Camera Gear Installment",
+    lender: "LensFinance",
+    principal: "$4,000",
+    principalValue: 4000,
+    remaining: "$0",
+    remainingValue: 0,
+    rate: "4.5%",
+    rateValue: 4.5,
+    emiValue: 0,
+    nextDue: "—",
+    progress: 100,
+    status: "Paid Off",
+  },
+  {
+    key: "7",
+    name: "Online Course Loan",
+    lender: "EduBridge",
+    principal: "$4,000",
+    principalValue: 4000,
+    remaining: "$2,100",
+    remainingValue: 2100,
+    rate: "5.8%",
+    rateValue: 5.8,
+    emiValue: 165,
+    nextDue: "Jan 27",
+    progress: 48,
+    status: "On Track",
+  },
 ];
 
 // Expenses Page
+export type ExpenseCategoryKey =
+  | "Housing"
+  | "Food"
+  | "Subscriptions"
+  | "Travel";
+
 export interface ExpenseCategoryItem {
+  key: ExpenseCategoryKey;
   name: string;
   spent: number;
   budget: number;
@@ -367,9 +482,11 @@ export interface ExpenseCategoryItem {
 export interface ExpenseItem {
   key: string;
   item: string;
-  category: string;
+  category: ExpenseCategoryKey;
   date: string;
+  isoDate: string;
   amount: string;
+  amountValue: number;
 }
 
 export const expensesSummary = {
@@ -379,49 +496,275 @@ export const expensesSummary = {
 };
 
 export const expenseCategoriesData: ExpenseCategoryItem[] = [
-  { name: "Housing & Utilities", spent: 850, budget: 1000, color: "#1677ff" },
-  { name: "Food & Dining", spent: 340, budget: 500, color: "#52c41a" },
-  { name: "Subscriptions", spent: 120, budget: 150, color: "#faad14" },
-  { name: "Travel", spent: 210, budget: 400, color: "#722ed1" },
+  { key: "Housing", name: "Housing & Utilities", spent: 995, budget: 1200, color: "#1677ff" },
+  { key: "Food", name: "Food & Dining", spent: 340.6, budget: 550, color: "#52c41a" },
+  { key: "Subscriptions", name: "Subscriptions", spent: 118.99, budget: 180, color: "#faad14" },
+  { key: "Travel", name: "Travel", spent: 334.5, budget: 500, color: "#722ed1" },
 ];
 
 export const recentExpensesData: ExpenseItem[] = [
-  { key: "1", item: "Apartment Rent", category: "Housing", date: "Dec 01", amount: "$850.00" },
-  { key: "2", item: "Grocery Market", category: "Food", date: "Dec 14", amount: "$112.40" },
-  { key: "3", item: "Figma & Cloud Tools", category: "Subscriptions", date: "Dec 18", amount: "$45.00" },
+  {
+    key: "1",
+    item: "Electricity & Gas Bill",
+    category: "Housing",
+    date: "Dec 26",
+    isoDate: "2026-12-26",
+    amount: "$92.00",
+    amountValue: 92.0,
+  },
+  {
+    key: "2",
+    item: "Coffee & Lunch Meeting",
+    category: "Food",
+    date: "Dec 24",
+    isoDate: "2026-12-24",
+    amount: "$38.20",
+    amountValue: 38.2,
+  },
+  {
+    key: "3",
+    item: "Adobe Creative Cloud",
+    category: "Subscriptions",
+    date: "Dec 22",
+    isoDate: "2026-12-22",
+    amount: "$54.99",
+    amountValue: 54.99,
+  },
+  {
+    key: "4",
+    item: "Airport Rideshare",
+    category: "Travel",
+    date: "Dec 21",
+    isoDate: "2026-12-21",
+    amount: "$46.50",
+    amountValue: 46.5,
+  },
+  {
+    key: "5",
+    item: "Figma & Cloud Tools",
+    category: "Subscriptions",
+    date: "Dec 18",
+    isoDate: "2026-12-18",
+    amount: "$45.00",
+    amountValue: 45.0,
+  },
+  {
+    key: "6",
+    item: "Grocery Market",
+    category: "Food",
+    date: "Dec 14",
+    isoDate: "2026-12-14",
+    amount: "$112.40",
+    amountValue: 112.4,
+  },
+  {
+    key: "7",
+    item: "Fiber Internet",
+    category: "Housing",
+    date: "Dec 10",
+    isoDate: "2026-12-10",
+    amount: "$53.00",
+    amountValue: 53.0,
+  },
+  {
+    key: "8",
+    item: "Apartment Rent",
+    category: "Housing",
+    date: "Dec 01",
+    isoDate: "2026-12-01",
+    amount: "$850.00",
+    amountValue: 850.0,
+  },
+  {
+    key: "9",
+    item: "Weekend Train Ticket",
+    category: "Travel",
+    date: "Nov 22",
+    isoDate: "2026-11-22",
+    amount: "$128.00",
+    amountValue: 128.0,
+  },
+  {
+    key: "10",
+    item: "Team Dinner",
+    category: "Food",
+    date: "Nov 15",
+    isoDate: "2026-11-15",
+    amount: "$190.00",
+    amountValue: 190.0,
+  },
+  {
+    key: "11",
+    item: "Music & Storage Plan",
+    category: "Subscriptions",
+    date: "Nov 08",
+    isoDate: "2026-11-08",
+    amount: "$19.00",
+    amountValue: 19.0,
+  },
+  {
+    key: "12",
+    item: "Hotel Booking Deposit",
+    category: "Travel",
+    date: "Oct 18",
+    isoDate: "2026-10-18",
+    amount: "$160.00",
+    amountValue: 160.0,
+  },
 ];
 
 // Trading Page
+export type TradingSector = "Technology" | "Consumer" | "ETF" | "Finance";
+
 export interface TradingPositionItem {
   key: string;
   symbol: string;
   name: string;
+  sector: TradingSector;
   shares: number;
   price: string;
+  priceValue: number;
   change: string;
+  changePercent: number;
   value: string;
+  marketValue: number;
+  dayPnlValue: number;
 }
 
 export const tradingSummary = {
-  portfolioValue: 7430.4,
-  todaysPnl: 142.8,
+  portfolioValue: 16913.3,
+  todaysPnl: 237.45,
   totalReturn: 14.6,
-  openPositions: 3,
+  openPositions: 8,
 };
 
 export const tradingPositionsData: TradingPositionItem[] = [
-  { key: "1", symbol: "AAPL", name: "Apple Inc.", shares: 12, price: "$228.40", change: "+1.8%", value: "$2,740.80" },
-  { key: "2", symbol: "NVDA", name: "NVIDIA Corp.", shares: 15, price: "$138.20", change: "+3.2%", value: "$2,073.00" },
-  { key: "3", symbol: "MSFT", name: "Microsoft", shares: 6, price: "$436.10", change: "-0.4%", value: "$2,616.60" },
+  {
+    key: "1",
+    symbol: "AAPL",
+    name: "Apple Inc.",
+    sector: "Technology",
+    shares: 12,
+    price: "$228.40",
+    priceValue: 228.4,
+    change: "+1.8%",
+    changePercent: 1.8,
+    value: "$2,740.80",
+    marketValue: 2740.8,
+    dayPnlValue: 48.45,
+  },
+  {
+    key: "2",
+    symbol: "NVDA",
+    name: "NVIDIA Corp.",
+    sector: "Technology",
+    shares: 15,
+    price: "$138.20",
+    priceValue: 138.2,
+    change: "+3.2%",
+    changePercent: 3.2,
+    value: "$2,073.00",
+    marketValue: 2073.0,
+    dayPnlValue: 64.28,
+  },
+  {
+    key: "3",
+    symbol: "MSFT",
+    name: "Microsoft Corp.",
+    sector: "Technology",
+    shares: 6,
+    price: "$436.10",
+    priceValue: 436.1,
+    change: "-0.4%",
+    changePercent: -0.4,
+    value: "$2,616.60",
+    marketValue: 2616.6,
+    dayPnlValue: -10.51,
+  },
+  {
+    key: "4",
+    symbol: "GOOGL",
+    name: "Alphabet Inc.",
+    sector: "Technology",
+    shares: 10,
+    price: "$192.50",
+    priceValue: 192.5,
+    change: "+2.1%",
+    changePercent: 2.1,
+    value: "$1,925.00",
+    marketValue: 1925.0,
+    dayPnlValue: 39.59,
+  },
+  {
+    key: "5",
+    symbol: "AMZN",
+    name: "Amazon.com Inc.",
+    sector: "Consumer",
+    shares: 8,
+    price: "$224.30",
+    priceValue: 224.3,
+    change: "+1.4%",
+    changePercent: 1.4,
+    value: "$1,794.40",
+    marketValue: 1794.4,
+    dayPnlValue: 24.78,
+  },
+  {
+    key: "6",
+    symbol: "TSLA",
+    name: "Tesla Inc.",
+    sector: "Consumer",
+    shares: 5,
+    price: "$342.10",
+    priceValue: 342.1,
+    change: "-2.3%",
+    changePercent: -2.3,
+    value: "$1,710.50",
+    marketValue: 1710.5,
+    dayPnlValue: -40.27,
+  },
+  {
+    key: "7",
+    symbol: "VOO",
+    name: "Vanguard S&P 500 ETF",
+    sector: "ETF",
+    shares: 5,
+    price: "$548.20",
+    priceValue: 548.2,
+    change: "+0.9%",
+    changePercent: 0.9,
+    value: "$2,741.00",
+    marketValue: 2741.0,
+    dayPnlValue: 24.45,
+  },
+  {
+    key: "8",
+    symbol: "JPM",
+    name: "JPMorgan Chase",
+    sector: "Finance",
+    shares: 6,
+    price: "$218.67",
+    priceValue: 218.67,
+    change: "-0.7%",
+    changePercent: -0.7,
+    value: "$1,312.00",
+    marketValue: 1312.0,
+    dayPnlValue: -9.25,
+  },
 ];
 
 // Reports Page
 export interface MonthlyReportItem {
   key: string;
+  year: "2026" | "2025";
   month: string;
+  monthIndex: number;
   income: string;
+  incomeValue: number;
   expenses: string;
+  expensesValue: number;
   net: string;
+  netValue: number;
   status: "Current" | "Closed";
 }
 
@@ -437,9 +780,24 @@ export const reportYearOptions = [
 ];
 
 export const monthlyReportsData: MonthlyReportItem[] = [
-  { key: "1", month: "December 2026", income: "$3,240.00", expenses: "$1,520.00", net: "$1,720.00", status: "Current" },
-  { key: "2", month: "November 2026", income: "$2,980.00", expenses: "$1,410.00", net: "$1,570.00", status: "Closed" },
-  { key: "3", month: "October 2026", income: "$3,410.00", expenses: "$1,680.00", net: "$1,730.00", status: "Closed" },
+  { key: "2026-12", year: "2026", month: "December 2026", monthIndex: 12, income: "$3,240.00", incomeValue: 3240, expenses: "$1,520.00", expensesValue: 1520, net: "$1,720.00", netValue: 1720, status: "Current" },
+  { key: "2026-11", year: "2026", month: "November 2026", monthIndex: 11, income: "$2,980.00", incomeValue: 2980, expenses: "$1,410.00", expensesValue: 1410, net: "$1,570.00", netValue: 1570, status: "Closed" },
+  { key: "2026-10", year: "2026", month: "October 2026", monthIndex: 10, income: "$3,410.00", incomeValue: 3410, expenses: "$1,680.00", expensesValue: 1680, net: "$1,730.00", netValue: 1730, status: "Closed" },
+  { key: "2026-09", year: "2026", month: "September 2026", monthIndex: 9, income: "$3,120.00", incomeValue: 3120, expenses: "$1,490.00", expensesValue: 1490, net: "$1,630.00", netValue: 1630, status: "Closed" },
+  { key: "2026-08", year: "2026", month: "August 2026", monthIndex: 8, income: "$2,890.00", incomeValue: 2890, expenses: "$1,540.00", expensesValue: 1540, net: "$1,350.00", netValue: 1350, status: "Closed" },
+  { key: "2026-07", year: "2026", month: "July 2026", monthIndex: 7, income: "$3,560.00", incomeValue: 3560, expenses: "$1,720.00", expensesValue: 1720, net: "$1,840.00", netValue: 1840, status: "Closed" },
+  { key: "2026-06", year: "2026", month: "June 2026", monthIndex: 6, income: "$3,050.00", incomeValue: 3050, expenses: "$1,390.00", expensesValue: 1390, net: "$1,660.00", netValue: 1660, status: "Closed" },
+  { key: "2026-05", year: "2026", month: "May 2026", monthIndex: 5, income: "$2,760.00", incomeValue: 2760, expenses: "$1,460.00", expensesValue: 1460, net: "$1,300.00", netValue: 1300, status: "Closed" },
+  { key: "2026-04", year: "2026", month: "April 2026", monthIndex: 4, income: "$3,180.00", incomeValue: 3180, expenses: "$1,510.00", expensesValue: 1510, net: "$1,670.00", netValue: 1670, status: "Closed" },
+  { key: "2026-03", year: "2026", month: "March 2026", monthIndex: 3, income: "$2,940.00", incomeValue: 2940, expenses: "$1,380.00", expensesValue: 1380, net: "$1,560.00", netValue: 1560, status: "Closed" },
+  { key: "2026-02", year: "2026", month: "February 2026", monthIndex: 2, income: "$2,680.00", incomeValue: 2680, expenses: "$1,290.00", expensesValue: 1290, net: "$1,390.00", netValue: 1390, status: "Closed" },
+  { key: "2026-01", year: "2026", month: "January 2026", monthIndex: 1, income: "$2,810.00", incomeValue: 2810, expenses: "$1,440.00", expensesValue: 1440, net: "$1,370.00", netValue: 1370, status: "Closed" },
+  { key: "2025-12", year: "2025", month: "December 2025", monthIndex: 12, income: "$2,920.00", incomeValue: 2920, expenses: "$1,610.00", expensesValue: 1610, net: "$1,310.00", netValue: 1310, status: "Closed" },
+  { key: "2025-11", year: "2025", month: "November 2025", monthIndex: 11, income: "$2,640.00", incomeValue: 2640, expenses: "$1,480.00", expensesValue: 1480, net: "$1,160.00", netValue: 1160, status: "Closed" },
+  { key: "2025-10", year: "2025", month: "October 2025", monthIndex: 10, income: "$2,780.00", incomeValue: 2780, expenses: "$1,520.00", expensesValue: 1520, net: "$1,260.00", netValue: 1260, status: "Closed" },
+  { key: "2025-09", year: "2025", month: "September 2025", monthIndex: 9, income: "$2,510.00", incomeValue: 2510, expenses: "$1,390.00", expensesValue: 1390, net: "$1,120.00", netValue: 1120, status: "Closed" },
+  { key: "2025-08", year: "2025", month: "August 2025", monthIndex: 8, income: "$2,430.00", incomeValue: 2430, expenses: "$1,420.00", expensesValue: 1420, net: "$1,010.00", netValue: 1010, status: "Closed" },
+  { key: "2025-07", year: "2025", month: "July 2025", monthIndex: 7, income: "$2,590.00", incomeValue: 2590, expenses: "$1,470.00", expensesValue: 1470, net: "$1,120.00", netValue: 1120, status: "Closed" },
 ];
 
 // Header - Notifications & User Profile
